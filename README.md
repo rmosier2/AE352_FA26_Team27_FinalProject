@@ -64,7 +64,7 @@ propeller data table (values then clamp to the table ends).
 ```python
 from FlightTimeModel import Drone
 
-drone = Drone(weight_kg=0.85578)            # total vehicle mass (TOW) OR 1.839 kg for MTOW
+drone = Drone(weight_kg=0.85578)          # total vehicle mass (TOW) OR 1.384 kg for MTOW
 drone.operating_point(twr=1.0)            # dict of RPM, throttle, currents, power
 drone.segment(twr=1.0, duration_s=60)     # operating point + charge/energy used
 drone.run_profile(mission)                # mission = [(label, twr, seconds), ...]
@@ -78,23 +78,24 @@ with a 90 degree yaw, slow landing):
 
 | Segment | TWR | Duration (s) |
 |---|---|---|
-| takeoff/climb | 1.10 | 3 |
+| takeoff/climb | 1.02 | 5 |
 | hover 2 min | 1.00 | 120 |
 | circle 1 min | 1.00 | 60 |
 | accel leg 1 | 1.02 | 3 |
 | cruise leg 1 | 1.00 | 5 |
-| hover/yaw | 1.00 | 6 |
-| leg 2 | 1.00 | 10 |
-| main descent | 0.90 | 5 |
-| descent 1cm/s | 0.98 | 10 |
+| hover 1 | 1.00 | 2 |
+| yaw 0-90 deg | 1.00 | 2 |
+| cruise leg 2 | 1.00 | 5 |
+| hover 2 | 1.00 | 8 |
+| landing | 1.00 | 150 |
 
 ## Results (as saved in the notebooks)
 
-- At MTOW **1.839 kg** the 222 s mission uses **1.759 Ah**, about 80% of the 2.2 Ah pack, which is right at the usable limit (margin 0.001 Ah).
-- Chosen TOW is **0.85578 kg**, which uses **0.498 Ah**, about 23% of the 2.2 Ah pack.
-- Hover current is about 8.08 A at about 3910 RPM and 42.8% throttle; hover endurance on usable capacity is about 13.0 min.
-- Peak per-arm currents at that weight: 5.17 A (ESC to motor), 2.35 A (battery to ESC).
-- In the sweep, weights of about 2.6 kg and above are not flyable (throttle would exceed 100%).
+- At MTOW **1.384 kg** the 360 s mission uses **1.758 Ah**, about 80% of the 2.2 Ah pack, which is right at the usable limit.
+- Chosen TOW is **0.85578 kg**, which uses **0.809 Ah**, about 37% of the 2.2 Ah pack.
+- Hover current is about 8.10 A at about 3910 RPM and 42.8% throttle; hover endurance on usable capacity is about 13.0 min.
+- Peak per-arm currents at that weight: 4.83 A (ESC to motor), 2.10 A (battery to ESC).
+- In the sweep, weights of about 2.8 kg and above are not flyable (throttle would exceed 100%).
 
 ## Limitations and notes
 
