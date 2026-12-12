@@ -1,4 +1,4 @@
-# Drone Propulsion Sizing and Flight Simulation (AE 352 Team Project, Fall 2026)
+# Drone Propulsion Sizing and Flight Simulation (AE 352 Team 27 Final Project, Fall 2026)
 
 This repository has two parts: a **6-DOF flight simulation** of the quadcopter
 (`ae_352_final_project_V5.ipynb`) and a **propulsion and battery sizing** model
