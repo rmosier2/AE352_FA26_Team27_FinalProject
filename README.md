@@ -19,7 +19,7 @@ goals without exhausting the power supply).
 |---|---|
 | `ae_352_final_project_V5.ipynb` | Rigid-body flight simulation of the quadcopter for the three performance goals (hover, circle, waypoint mission with landing). See [Part 2](#part-2-flight-dynamics-simulation). |
 | `FlightTimeModel.py` | Core model: the `Drone` class (propeller, motor, ESC, and battery chain). |
-| `FlightTimeModel_runcase.ipynb` | Runs the mission for one fixed vehicle (MTOW 1.839 kg and TOW 0.85578 kg) and prints a per-segment table. |
+| `FlightTimeModel_runcase.ipynb` | Runs the mission for one fixed vehicle (MTOW 1.384 kg and TOW 0.85578 kg) and prints a per-segment table. |
 | `WeightSweep.ipynb` | Sweeps vehicle weight, finds the maximum weight that completes the mission on the usable battery capacity, and plots mission charge vs. weight. |
 | `requirements.txt` | Python dependencies. |
 
